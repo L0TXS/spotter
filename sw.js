@@ -1,5 +1,5 @@
 // SPOTTER service worker: network-first for the app page, so updates arrive on the next open with signal.
-const VERSION = "0.0.2";
+const VERSION = "0.1.0";
 const CACHE = "spotter-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-192.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
